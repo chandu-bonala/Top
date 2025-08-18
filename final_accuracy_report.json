@@ -1,0 +1,1537 @@
+{
+  "timestamp": "2025-08-16T22:06:31.947886",
+  "summary": {
+    "total_tests": 209,
+    "passed_tests": 195,
+    "failed_tests": 14,
+    "accuracy_percentage": 93.3
+  },
+  "test_results": [
+    {
+      "test_name": "Credit[APP]: None | None | None",
+      "expected": 3.0,
+      "actual": 3.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.917268"
+    },
+    {
+      "test_name": "Credit[TNP]: None | None | None",
+      "expected": 3.0,
+      "actual": 3.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.917825"
+    },
+    {
+      "test_name": "Consistency: None",
+      "expected": 3.0,
+      "actual": 3.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.917985"
+    },
+    {
+      "test_name": "Credit[APP]:  |  | R23",
+      "expected": 3.0,
+      "actual": 3.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.918121"
+    },
+    {
+      "test_name": "Credit[TNP]:  |  | R23",
+      "expected": 3.0,
+      "actual": 3.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.918256"
+    },
+    {
+      "test_name": "Consistency: ",
+      "expected": 3.0,
+      "actual": 3.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.918352"
+    },
+    {
+      "test_name": "Credit[APP]: R231201 | None | R23",
+      "expected": 3.0,
+      "actual": 3.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.918559"
+    },
+    {
+      "test_name": "Credit[TNP]: R231201 | None | R23",
+      "expected": 3.0,
+      "actual": 3.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.918713"
+    },
+    {
+      "test_name": "Consistency: R231201",
+      "expected": 3.0,
+      "actual": 3.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.918840"
+    },
+    {
+      "test_name": "Credit[APP]: None | MATHEMATICS | R23",
+      "expected": 3.0,
+      "actual": 3.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.918998"
+    },
+    {
+      "test_name": "Credit[TNP]: None | MATHEMATICS | R23",
+      "expected": 3.0,
+      "actual": 3.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.919122"
+    },
+    {
+      "test_name": "Consistency: None",
+      "expected": 3.0,
+      "actual": 3.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.919252"
+    },
+    {
+      "test_name": "Credit[APP]: invalid | MATHEMATICS | INVALID_REG",
+      "expected": 3.0,
+      "actual": 3.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.919471"
+    },
+    {
+      "test_name": "Credit[TNP]: invalid | MATHEMATICS | INVALID_REG",
+      "expected": 3.0,
+      "actual": 3.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.919667"
+    },
+    {
+      "test_name": "Consistency: invalid",
+      "expected": 3.0,
+      "actual": 3.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.919882"
+    },
+    {
+      "test_name": "Credit[APP]: R23-1201 | MATHEMATICS-I | R23",
+      "expected": 3.0,
+      "actual": 3.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.920048"
+    },
+    {
+      "test_name": "Credit[TNP]: R23-1201 | MATHEMATICS-I | R23",
+      "expected": 3.0,
+      "actual": 4.0,
+      "passed": false,
+      "timestamp": "2025-08-16T22:06:31.920209"
+    },
+    {
+      "test_name": "Consistency: R23-1201",
+      "expected": 3.0,
+      "actual": 4.0,
+      "passed": false,
+      "timestamp": "2025-08-16T22:06:31.920403"
+    },
+    {
+      "test_name": "Credit[APP]: R23_1201 | MATHEMATICS_I | R23",
+      "expected": 3.0,
+      "actual": 3.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.920559"
+    },
+    {
+      "test_name": "Credit[TNP]: R23_1201 | MATHEMATICS_I | R23",
+      "expected": 3.0,
+      "actual": 3.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.920675"
+    },
+    {
+      "test_name": "Consistency: R23_1201",
+      "expected": 3.0,
+      "actual": 3.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.920765"
+    },
+    {
+      "test_name": "Credit[APP]: r231201 | mathematics | r23",
+      "expected": 3.0,
+      "actual": 3.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.920938"
+    },
+    {
+      "test_name": "Credit[TNP]: r231201 | mathematics | r23",
+      "expected": 3.0,
+      "actual": 3.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.921120"
+    },
+    {
+      "test_name": "Consistency: r231201",
+      "expected": 3.0,
+      "actual": 3.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.921219"
+    },
+    {
+      "test_name": "Credit[APP]: ENV001 | ENVIRONMENTAL SCIENCE | R23",
+      "expected": 0.0,
+      "actual": 0.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.921296"
+    },
+    {
+      "test_name": "Credit[TNP]: ENV001 | ENVIRONMENTAL SCIENCE | R23",
+      "expected": 0.0,
+      "actual": 0.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.921371"
+    },
+    {
+      "test_name": "Consistency: ENV001",
+      "expected": 0.0,
+      "actual": 0.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.921474"
+    },
+    {
+      "test_name": "Credit[APP]: HV001 | HUMAN VALUES AND PROFESSIONAL ETHICS | R23",
+      "expected": 0.0,
+      "actual": 0.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.921593"
+    },
+    {
+      "test_name": "Credit[TNP]: HV001 | HUMAN VALUES AND PROFESSIONAL ETHICS | R23",
+      "expected": 0.0,
+      "actual": 0.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.921684"
+    },
+    {
+      "test_name": "Consistency: HV001",
+      "expected": 0.0,
+      "actual": 0.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.921757"
+    },
+    {
+      "test_name": "Credit[APP]: CONST001 | CONSTITUTION OF INDIA | R23",
+      "expected": 0.0,
+      "actual": 0.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.921822"
+    },
+    {
+      "test_name": "Credit[TNP]: CONST001 | CONSTITUTION OF INDIA | R23",
+      "expected": 0.0,
+      "actual": 0.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.921893"
+    },
+    {
+      "test_name": "Consistency: CONST001",
+      "expected": 0.0,
+      "actual": 0.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.921983"
+    },
+    {
+      "test_name": "Credit[APP]: R231205L | PHYSICS LAB | R23",
+      "expected": 1.5,
+      "actual": 1.5,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.922073"
+    },
+    {
+      "test_name": "Credit[TNP]: R231205L | PHYSICS LAB | R23",
+      "expected": 1.5,
+      "actual": 1.5,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.922147"
+    },
+    {
+      "test_name": "Consistency: R231205L",
+      "expected": 1.5,
+      "actual": 1.5,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.922210"
+    },
+    {
+      "test_name": "Credit[APP]: CS101L | PROGRAMMING LAB | R23",
+      "expected": 2.0,
+      "actual": 2.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.922287"
+    },
+    {
+      "test_name": "Credit[TNP]: CS101L | PROGRAMMING LAB | R23",
+      "expected": 2.0,
+      "actual": 2.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.922376"
+    },
+    {
+      "test_name": "Consistency: CS101L",
+      "expected": 2.0,
+      "actual": 2.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.922461"
+    },
+    {
+      "test_name": "Credit[APP]: CS201L | DATA STRUCTURES LAB | R23",
+      "expected": 2.0,
+      "actual": 2.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.922560"
+    },
+    {
+      "test_name": "Credit[TNP]: CS201L | DATA STRUCTURES LAB | R23",
+      "expected": 2.0,
+      "actual": 2.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.922643"
+    },
+    {
+      "test_name": "Consistency: CS201L",
+      "expected": 2.0,
+      "actual": 2.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.922715"
+    },
+    {
+      "test_name": "Credit[APP]: ENG101L | ENGINEERING WORKSHOP | R23",
+      "expected": 1.5,
+      "actual": 1.5,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.922800"
+    },
+    {
+      "test_name": "Credit[TNP]: ENG101L | ENGINEERING WORKSHOP | R23",
+      "expected": 1.5,
+      "actual": 1.5,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.922879"
+    },
+    {
+      "test_name": "Consistency: ENG101L",
+      "expected": 1.5,
+      "actual": 1.5,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.922977"
+    },
+    {
+      "test_name": "Credit[APP]: COMM101L | ENGLISH COMMUNICATION LAB | R23",
+      "expected": 1.0,
+      "actual": 1.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.923110"
+    },
+    {
+      "test_name": "Credit[TNP]: COMM101L | ENGLISH COMMUNICATION LAB | R23",
+      "expected": 1.0,
+      "actual": 1.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.923225"
+    },
+    {
+      "test_name": "Consistency: COMM101L",
+      "expected": 1.0,
+      "actual": 1.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.923305"
+    },
+    {
+      "test_name": "Credit[APP]: CS101 | C PROGRAMMING | R23",
+      "expected": 3.0,
+      "actual": 3.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.923397"
+    },
+    {
+      "test_name": "Credit[TNP]: CS101 | C PROGRAMMING | R23",
+      "expected": 3.0,
+      "actual": 3.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.923468"
+    },
+    {
+      "test_name": "Consistency: CS101",
+      "expected": 3.0,
+      "actual": 3.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.923615"
+    },
+    {
+      "test_name": "Credit[APP]: CS201 | JAVA PROGRAMMING | R23",
+      "expected": 3.0,
+      "actual": 3.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.923756"
+    },
+    {
+      "test_name": "Credit[TNP]: CS201 | JAVA PROGRAMMING | R23",
+      "expected": 3.0,
+      "actual": 3.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.923860"
+    },
+    {
+      "test_name": "Consistency: CS201",
+      "expected": 3.0,
+      "actual": 3.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.923968"
+    },
+    {
+      "test_name": "Credit[APP]: CS301 | PYTHON PROGRAMMING | R23",
+      "expected": 3.0,
+      "actual": 3.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.924095"
+    },
+    {
+      "test_name": "Credit[TNP]: CS301 | PYTHON PROGRAMMING | R23",
+      "expected": 3.0,
+      "actual": 3.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.924163"
+    },
+    {
+      "test_name": "Consistency: CS301",
+      "expected": 3.0,
+      "actual": 3.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.924222"
+    },
+    {
+      "test_name": "Credit[APP]: CS301 | DATA STRUCTURES | R23",
+      "expected": 4.0,
+      "actual": 4.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.924350"
+    },
+    {
+      "test_name": "Credit[TNP]: CS301 | DATA STRUCTURES | R23",
+      "expected": 4.0,
+      "actual": 4.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.924469"
+    },
+    {
+      "test_name": "Consistency: CS301",
+      "expected": 4.0,
+      "actual": 4.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.924568"
+    },
+    {
+      "test_name": "Credit[APP]: CS401 | ALGORITHMS | R23",
+      "expected": 4.0,
+      "actual": 4.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.924723"
+    },
+    {
+      "test_name": "Credit[TNP]: CS401 | ALGORITHMS | R23",
+      "expected": 4.0,
+      "actual": 4.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.924854"
+    },
+    {
+      "test_name": "Consistency: CS401",
+      "expected": 4.0,
+      "actual": 4.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.924960"
+    },
+    {
+      "test_name": "Credit[APP]: CS501 | OPERATING SYSTEMS | R23",
+      "expected": 4.0,
+      "actual": 4.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.925088"
+    },
+    {
+      "test_name": "Credit[TNP]: CS501 | OPERATING SYSTEMS | R23",
+      "expected": 4.0,
+      "actual": 4.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.925191"
+    },
+    {
+      "test_name": "Consistency: CS501",
+      "expected": 4.0,
+      "actual": 4.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.925270"
+    },
+    {
+      "test_name": "Credit[APP]: CS601 | COMPUTER NETWORKS | R23",
+      "expected": 4.0,
+      "actual": 4.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.925374"
+    },
+    {
+      "test_name": "Credit[TNP]: CS601 | COMPUTER NETWORKS | R23",
+      "expected": 4.0,
+      "actual": 4.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.925468"
+    },
+    {
+      "test_name": "Consistency: CS601",
+      "expected": 4.0,
+      "actual": 4.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.925559"
+    },
+    {
+      "test_name": "Credit[APP]: CS701 | DATABASE MANAGEMENT SYSTEMS | R23",
+      "expected": 4.0,
+      "actual": 4.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.925747"
+    },
+    {
+      "test_name": "Credit[TNP]: CS701 | DATABASE MANAGEMENT SYSTEMS | R23",
+      "expected": 4.0,
+      "actual": 4.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.925882"
+    },
+    {
+      "test_name": "Consistency: CS701",
+      "expected": 4.0,
+      "actual": 4.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.925978"
+    },
+    {
+      "test_name": "Credit[APP]: CS801 | SOFTWARE ENGINEERING | R23",
+      "expected": 4.0,
+      "actual": 4.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.926111"
+    },
+    {
+      "test_name": "Credit[TNP]: CS801 | SOFTWARE ENGINEERING | R23",
+      "expected": 4.0,
+      "actual": 4.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.926216"
+    },
+    {
+      "test_name": "Consistency: CS801",
+      "expected": 4.0,
+      "actual": 4.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.926365"
+    },
+    {
+      "test_name": "Credit[APP]: CS901 | MACHINE LEARNING | R23",
+      "expected": 4.0,
+      "actual": 4.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.926473"
+    },
+    {
+      "test_name": "Credit[TNP]: CS901 | MACHINE LEARNING | R23",
+      "expected": 4.0,
+      "actual": 4.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.926560"
+    },
+    {
+      "test_name": "Consistency: CS901",
+      "expected": 4.0,
+      "actual": 4.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.926681"
+    },
+    {
+      "test_name": "Credit[APP]: CS1001 | ARTIFICIAL INTELLIGENCE | R23",
+      "expected": 4.0,
+      "actual": 4.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.926825"
+    },
+    {
+      "test_name": "Credit[TNP]: CS1001 | ARTIFICIAL INTELLIGENCE | R23",
+      "expected": 4.0,
+      "actual": 4.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.926936"
+    },
+    {
+      "test_name": "Consistency: CS1001",
+      "expected": 4.0,
+      "actual": 4.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.927015"
+    },
+    {
+      "test_name": "Credit[APP]: MATH101 | MATHEMATICS-I | R23",
+      "expected": 3.0,
+      "actual": 3.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.927123"
+    },
+    {
+      "test_name": "Credit[TNP]: MATH101 | MATHEMATICS-I | R23",
+      "expected": 3.0,
+      "actual": 4.0,
+      "passed": false,
+      "timestamp": "2025-08-16T22:06:31.927213"
+    },
+    {
+      "test_name": "Consistency: MATH101",
+      "expected": 3.0,
+      "actual": 4.0,
+      "passed": false,
+      "timestamp": "2025-08-16T22:06:31.927288"
+    },
+    {
+      "test_name": "Credit[APP]: PHY101 | PHYSICS | R23",
+      "expected": 3.0,
+      "actual": 3.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.927408"
+    },
+    {
+      "test_name": "Credit[TNP]: PHY101 | PHYSICS | R23",
+      "expected": 3.0,
+      "actual": 3.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.927544"
+    },
+    {
+      "test_name": "Consistency: PHY101",
+      "expected": 3.0,
+      "actual": 3.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.927619"
+    },
+    {
+      "test_name": "Credit[APP]: CHEM101 | CHEMISTRY | R23",
+      "expected": 3.0,
+      "actual": 3.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.927715"
+    },
+    {
+      "test_name": "Credit[TNP]: CHEM101 | CHEMISTRY | R23",
+      "expected": 3.0,
+      "actual": 3.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.927819"
+    },
+    {
+      "test_name": "Consistency: CHEM101",
+      "expected": 3.0,
+      "actual": 3.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.927917"
+    },
+    {
+      "test_name": "Credit[APP]: MGMT101 | PRINCIPLES OF MANAGEMENT | R23",
+      "expected": 3.0,
+      "actual": 3.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.928064"
+    },
+    {
+      "test_name": "Credit[TNP]: MGMT101 | PRINCIPLES OF MANAGEMENT | R23",
+      "expected": 3.0,
+      "actual": 3.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.928252"
+    },
+    {
+      "test_name": "Consistency: MGMT101",
+      "expected": 3.0,
+      "actual": 3.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.928427"
+    },
+    {
+      "test_name": "Credit[APP]: ENG101 | COMMUNICATIVE ENGLISH | R23",
+      "expected": 2.0,
+      "actual": 3.0,
+      "passed": false,
+      "timestamp": "2025-08-16T22:06:31.928562"
+    },
+    {
+      "test_name": "Credit[TNP]: ENG101 | COMMUNICATIVE ENGLISH | R23",
+      "expected": 2.0,
+      "actual": 3.0,
+      "passed": false,
+      "timestamp": "2025-08-16T22:06:31.928637"
+    },
+    {
+      "test_name": "Consistency: ENG101",
+      "expected": 3.0,
+      "actual": 3.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.928705"
+    },
+    {
+      "test_name": "Credit[APP]: ENG201 | TECHNICAL WRITING | R23",
+      "expected": 2.0,
+      "actual": 2.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.928859"
+    },
+    {
+      "test_name": "Credit[TNP]: ENG201 | TECHNICAL WRITING | R23",
+      "expected": 2.0,
+      "actual": 3.0,
+      "passed": false,
+      "timestamp": "2025-08-16T22:06:31.929046"
+    },
+    {
+      "test_name": "Consistency: ENG201",
+      "expected": 2.0,
+      "actual": 3.0,
+      "passed": false,
+      "timestamp": "2025-08-16T22:06:31.929165"
+    },
+    {
+      "test_name": "Credit[APP]: COMM101 | PROFESSIONAL COMMUNICATION | R23",
+      "expected": 2.0,
+      "actual": 3.0,
+      "passed": false,
+      "timestamp": "2025-08-16T22:06:31.929290"
+    },
+    {
+      "test_name": "Credit[TNP]: COMM101 | PROFESSIONAL COMMUNICATION | R23",
+      "expected": 2.0,
+      "actual": 3.0,
+      "passed": false,
+      "timestamp": "2025-08-16T22:06:31.929396"
+    },
+    {
+      "test_name": "Consistency: COMM101",
+      "expected": 3.0,
+      "actual": 3.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.929496"
+    },
+    {
+      "test_name": "Credit[APP]: PROJ101 | PROJECT WORK | R23",
+      "expected": 2.0,
+      "actual": 2.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.929576"
+    },
+    {
+      "test_name": "Credit[TNP]: PROJ101 | PROJECT WORK | R23",
+      "expected": 2.0,
+      "actual": 2.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.929654"
+    },
+    {
+      "test_name": "Consistency: PROJ101",
+      "expected": 2.0,
+      "actual": 2.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.929716"
+    },
+    {
+      "test_name": "Credit[APP]: SEM101 | SEMINAR | R23",
+      "expected": 1.0,
+      "actual": 1.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.929808"
+    },
+    {
+      "test_name": "Credit[TNP]: SEM101 | SEMINAR | R23",
+      "expected": 1.0,
+      "actual": 1.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.929966"
+    },
+    {
+      "test_name": "Consistency: SEM101",
+      "expected": 1.0,
+      "actual": 1.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.930193"
+    },
+    {
+      "test_name": "Credit[APP]: THESIS101 | THESIS WORK | R23",
+      "expected": 2.0,
+      "actual": 2.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.930436"
+    },
+    {
+      "test_name": "Credit[TNP]: THESIS101 | THESIS WORK | R23",
+      "expected": 2.0,
+      "actual": 2.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.930611"
+    },
+    {
+      "test_name": "Consistency: THESIS101",
+      "expected": 2.0,
+      "actual": 2.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.930763"
+    },
+    {
+      "test_name": "Credit[APP]: INTERN101 | INTERNSHIP | R23",
+      "expected": 1.0,
+      "actual": 1.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.930905"
+    },
+    {
+      "test_name": "Credit[TNP]: INTERN101 | INTERNSHIP | R23",
+      "expected": 1.0,
+      "actual": 1.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.931010"
+    },
+    {
+      "test_name": "Consistency: INTERN101",
+      "expected": 1.0,
+      "actual": 1.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.931094"
+    },
+    {
+      "test_name": "Credit[APP]: HEALTH101 | HEALTH AND WELLNESS | R23",
+      "expected": 0.5,
+      "actual": 0.5,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.931181"
+    },
+    {
+      "test_name": "Credit[TNP]: HEALTH101 | HEALTH AND WELLNESS | R23",
+      "expected": 0.5,
+      "actual": 0.5,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.931532"
+    },
+    {
+      "test_name": "Consistency: HEALTH101",
+      "expected": 0.5,
+      "actual": 0.5,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.931894"
+    },
+    {
+      "test_name": "Credit[APP]: SPORTS101 | SPORTS AND GAMES | R23",
+      "expected": 0.5,
+      "actual": 0.5,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.932230"
+    },
+    {
+      "test_name": "Credit[TNP]: SPORTS101 | SPORTS AND GAMES | R23",
+      "expected": 0.5,
+      "actual": 0.5,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.932558"
+    },
+    {
+      "test_name": "Consistency: SPORTS101",
+      "expected": 0.5,
+      "actual": 0.5,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.932763"
+    },
+    {
+      "test_name": "Credit[APP]: YOGA101 | YOGA | R23",
+      "expected": 0.5,
+      "actual": 0.5,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.933178"
+    },
+    {
+      "test_name": "Credit[TNP]: YOGA101 | YOGA | R23",
+      "expected": 0.5,
+      "actual": 0.5,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.933342"
+    },
+    {
+      "test_name": "Consistency: YOGA101",
+      "expected": 0.5,
+      "actual": 0.5,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.933471"
+    },
+    {
+      "test_name": "Credit[APP]: R201201 | MATHEMATICS-I | R20",
+      "expected": 4.0,
+      "actual": 4.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.933621"
+    },
+    {
+      "test_name": "Credit[TNP]: R201201 | MATHEMATICS-I | R20",
+      "expected": 4.0,
+      "actual": 4.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.933781"
+    },
+    {
+      "test_name": "Consistency: R201201",
+      "expected": 4.0,
+      "actual": 4.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.933920"
+    },
+    {
+      "test_name": "Credit[APP]: R191201 | MATHEMATICS-I | R19",
+      "expected": 4.0,
+      "actual": 4.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.934283"
+    },
+    {
+      "test_name": "Credit[TNP]: R191201 | MATHEMATICS-I | R19",
+      "expected": 4.0,
+      "actual": 4.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.934474"
+    },
+    {
+      "test_name": "Consistency: R191201",
+      "expected": 4.0,
+      "actual": 4.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.934770"
+    },
+    {
+      "test_name": "Credit[APP]: R161201 | MATHEMATICS-I | R16",
+      "expected": 4.0,
+      "actual": 4.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.935127"
+    },
+    {
+      "test_name": "Credit[TNP]: R161201 | MATHEMATICS-I | R16",
+      "expected": 4.0,
+      "actual": 4.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.935798"
+    },
+    {
+      "test_name": "Consistency: R161201",
+      "expected": 4.0,
+      "actual": 4.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.936033"
+    },
+    {
+      "test_name": "Credit[APP]: R231201 | MATHEMATICS-I | R23",
+      "expected": 3.0,
+      "actual": 3.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.936274"
+    },
+    {
+      "test_name": "Credit[TNP]: R231201 | MATHEMATICS-I | R23",
+      "expected": 3.0,
+      "actual": 4.0,
+      "passed": false,
+      "timestamp": "2025-08-16T22:06:31.936412"
+    },
+    {
+      "test_name": "Consistency: R231201",
+      "expected": 3.0,
+      "actual": 4.0,
+      "passed": false,
+      "timestamp": "2025-08-16T22:06:31.936516"
+    },
+    {
+      "test_name": "Credit[APP]: CS901 | ADVANCED ALGORITHMS | R23",
+      "expected": 4.0,
+      "actual": 4.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.936675"
+    },
+    {
+      "test_name": "Credit[TNP]: CS901 | ADVANCED ALGORITHMS | R23",
+      "expected": 4.0,
+      "actual": 4.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.936780"
+    },
+    {
+      "test_name": "Consistency: CS901",
+      "expected": 4.0,
+      "actual": 4.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.936959"
+    },
+    {
+      "test_name": "Credit[APP]: CS902 | COMPLEX SYSTEMS DESIGN | R23",
+      "expected": 4.0,
+      "actual": 3.0,
+      "passed": false,
+      "timestamp": "2025-08-16T22:06:31.937178"
+    },
+    {
+      "test_name": "Credit[TNP]: CS902 | COMPLEX SYSTEMS DESIGN | R23",
+      "expected": 4.0,
+      "actual": 3.0,
+      "passed": false,
+      "timestamp": "2025-08-16T22:06:31.937316"
+    },
+    {
+      "test_name": "Consistency: CS902",
+      "expected": 3.0,
+      "actual": 3.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.937437"
+    },
+    {
+      "test_name": "Credit[APP]: CS903 | NETWORK SECURITY | R23",
+      "expected": 4.0,
+      "actual": 4.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.937582"
+    },
+    {
+      "test_name": "Credit[TNP]: CS903 | NETWORK SECURITY | R23",
+      "expected": 4.0,
+      "actual": 4.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.937702"
+    },
+    {
+      "test_name": "Consistency: CS903",
+      "expected": 4.0,
+      "actual": 4.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.937833"
+    },
+    {
+      "test_name": "Credit[APP]: CS904 | DISTRIBUTED SYSTEMS | R23",
+      "expected": 4.0,
+      "actual": 4.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.937963"
+    },
+    {
+      "test_name": "Credit[TNP]: CS904 | DISTRIBUTED SYSTEMS | R23",
+      "expected": 4.0,
+      "actual": 4.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.938052"
+    },
+    {
+      "test_name": "Consistency: CS904",
+      "expected": 4.0,
+      "actual": 4.0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.938135"
+    },
+    {
+      "test_name": "Grade[R16]: A",
+      "expected": 9,
+      "actual": 9,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.938341"
+    },
+    {
+      "test_name": "Grade[R16]: B",
+      "expected": 8,
+      "actual": 8,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.938441"
+    },
+    {
+      "test_name": "Grade[R16]: C",
+      "expected": 7,
+      "actual": 7,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.938565"
+    },
+    {
+      "test_name": "Grade[R16]: D",
+      "expected": 6,
+      "actual": 6,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.938752"
+    },
+    {
+      "test_name": "Grade[R16]: E",
+      "expected": 5,
+      "actual": 5,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.938978"
+    },
+    {
+      "test_name": "Grade[R16]: F",
+      "expected": 0,
+      "actual": 0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.939110"
+    },
+    {
+      "test_name": "Grade[R16]: O",
+      "expected": 10,
+      "actual": 10,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.939238"
+    },
+    {
+      "test_name": "Grade[R19]: A",
+      "expected": 9,
+      "actual": 9,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.939364"
+    },
+    {
+      "test_name": "Grade[R19]: B",
+      "expected": 8,
+      "actual": 8,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.939527"
+    },
+    {
+      "test_name": "Grade[R19]: C",
+      "expected": 7,
+      "actual": 7,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.939625"
+    },
+    {
+      "test_name": "Grade[R19]: D",
+      "expected": 6,
+      "actual": 6,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.939721"
+    },
+    {
+      "test_name": "Grade[R19]: E",
+      "expected": 5,
+      "actual": 5,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.939815"
+    },
+    {
+      "test_name": "Grade[R19]: F",
+      "expected": 0,
+      "actual": 0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.939881"
+    },
+    {
+      "test_name": "Grade[R19]: O",
+      "expected": 10,
+      "actual": 10,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.939957"
+    },
+    {
+      "test_name": "Grade[R20]: A",
+      "expected": 9,
+      "actual": 9,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.940026"
+    },
+    {
+      "test_name": "Grade[R20]: B",
+      "expected": 8,
+      "actual": 8,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.940088"
+    },
+    {
+      "test_name": "Grade[R20]: C",
+      "expected": 7,
+      "actual": 7,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.940150"
+    },
+    {
+      "test_name": "Grade[R20]: D",
+      "expected": 6,
+      "actual": 6,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.940224"
+    },
+    {
+      "test_name": "Grade[R20]: E",
+      "expected": 5,
+      "actual": 5,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.940328"
+    },
+    {
+      "test_name": "Grade[R20]: F",
+      "expected": 0,
+      "actual": 0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.940440"
+    },
+    {
+      "test_name": "Grade[R20]: O",
+      "expected": 10,
+      "actual": 10,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.940532"
+    },
+    {
+      "test_name": "Grade[R23]: S",
+      "expected": 10,
+      "actual": 10,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.940669"
+    },
+    {
+      "test_name": "Grade[R23]: A",
+      "expected": 9,
+      "actual": 9,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.940777"
+    },
+    {
+      "test_name": "Grade[R23]: B",
+      "expected": 8,
+      "actual": 8,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.940894"
+    },
+    {
+      "test_name": "Grade[R23]: C",
+      "expected": 7,
+      "actual": 7,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.941026"
+    },
+    {
+      "test_name": "Grade[R23]: D",
+      "expected": 6,
+      "actual": 6,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.941143"
+    },
+    {
+      "test_name": "Grade[R23]: E",
+      "expected": 5,
+      "actual": 5,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.941265"
+    },
+    {
+      "test_name": "Grade[R23]: F",
+      "expected": 0,
+      "actual": 0,
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.941368"
+    },
+    {
+      "test_name": "Percentage[R23]: 95%",
+      "expected": "S",
+      "actual": "S",
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.941631"
+    },
+    {
+      "test_name": "Percentage[R23]: 85%",
+      "expected": "A",
+      "actual": "A",
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.941759"
+    },
+    {
+      "test_name": "Percentage[R23]: 75%",
+      "expected": "B",
+      "actual": "B",
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.941866"
+    },
+    {
+      "test_name": "Percentage[R23]: 65%",
+      "expected": "C",
+      "actual": "C",
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.942053"
+    },
+    {
+      "test_name": "Percentage[R23]: 55%",
+      "expected": "D",
+      "actual": "D",
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.942238"
+    },
+    {
+      "test_name": "Percentage[R23]: 45%",
+      "expected": "E",
+      "actual": "E",
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.942332"
+    },
+    {
+      "test_name": "Percentage[R23]: 35%",
+      "expected": "F",
+      "actual": "F",
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.942410"
+    },
+    {
+      "test_name": "Percentage[R20]: 95%",
+      "expected": "O",
+      "actual": "O",
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.942489"
+    },
+    {
+      "test_name": "Percentage[R20]: 85%",
+      "expected": "A",
+      "actual": "A",
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.942587"
+    },
+    {
+      "test_name": "Percentage[R20]: 75%",
+      "expected": "B",
+      "actual": "B",
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.942660"
+    },
+    {
+      "test_name": "Percentage[R20]: 65%",
+      "expected": "C",
+      "actual": "C",
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.942747"
+    },
+    {
+      "test_name": "Percentage[R20]: 55%",
+      "expected": "D",
+      "actual": "D",
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.942885"
+    },
+    {
+      "test_name": "Percentage[R20]: 45%",
+      "expected": "E",
+      "actual": "E",
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.943032"
+    },
+    {
+      "test_name": "Percentage[R20]: 35%",
+      "expected": "F",
+      "actual": "F",
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.943155"
+    },
+    {
+      "test_name": "Regulation Detection: 23B81A1260",
+      "expected": "R23",
+      "actual": "R23",
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.943446"
+    },
+    {
+      "test_name": "Regulation Detection: 22B81A1260",
+      "expected": "R20",
+      "actual": "R20",
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.943567"
+    },
+    {
+      "test_name": "Regulation Detection: 21B81A1260",
+      "expected": "R20",
+      "actual": "R20",
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.943657"
+    },
+    {
+      "test_name": "Regulation Detection: 20B81A1260",
+      "expected": "R20",
+      "actual": "R20",
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.943743"
+    },
+    {
+      "test_name": "Regulation Detection: 19B81A1260",
+      "expected": "R19",
+      "actual": "R19",
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.943907"
+    },
+    {
+      "test_name": "Regulation Detection: 18B81A1260",
+      "expected": "R16",
+      "actual": "R16",
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.944008"
+    },
+    {
+      "test_name": "Regulation Detection: 17B81A1260",
+      "expected": "R16",
+      "actual": "R16",
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.944158"
+    },
+    {
+      "test_name": "Regulation Detection: 16B81A1260",
+      "expected": "R16",
+      "actual": "R16",
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.944372"
+    },
+    {
+      "test_name": "Regulation Detection: invalid_id",
+      "expected": "R20",
+      "actual": "R20",
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.944653"
+    },
+    {
+      "test_name": "Regulation Detection: ",
+      "expected": "R20",
+      "actual": "R20",
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.944757"
+    },
+    {
+      "test_name": "Error Handling[APP]: None",
+      "expected": "No Exception + Valid Range",
+      "actual": "Credits: 3.0",
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.945376"
+    },
+    {
+      "test_name": "Error Handling[TNP]: None",
+      "expected": "No Exception + Valid Range",
+      "actual": "Credits: 3.0",
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.945545"
+    },
+    {
+      "test_name": "Error Handling[APP]: ",
+      "expected": "No Exception + Valid Range",
+      "actual": "Credits: 4.0",
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.945768"
+    },
+    {
+      "test_name": "Error Handling[TNP]: ",
+      "expected": "No Exception + Valid Range",
+      "actual": "Credits: 4.0",
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.945901"
+    },
+    {
+      "test_name": "Error Handling[APP]: INVALID",
+      "expected": "No Exception + Valid Range",
+      "actual": "Credits: 3.0",
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.946181"
+    },
+    {
+      "test_name": "Error Handling[TNP]: INVALID",
+      "expected": "No Exception + Valid Range",
+      "actual": "Credits: 3.0",
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.946653"
+    },
+    {
+      "test_name": "Error Handling[APP]: 123",
+      "expected": "No Exception + Valid Range",
+      "actual": "Credits: 3.0",
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.947076"
+    },
+    {
+      "test_name": "Error Handling[TNP]: 123",
+      "expected": "No Exception + Valid Range",
+      "actual": "Credits: 3.0",
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.947225"
+    },
+    {
+      "test_name": "Error Handling[APP]: R23!@#$",
+      "expected": "No Exception + Valid Range",
+      "actual": "Credits: 3.0",
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.947411"
+    },
+    {
+      "test_name": "Error Handling[TNP]: R23!@#$",
+      "expected": "No Exception + Valid Range",
+      "actual": "Credits: 3.0",
+      "passed": true,
+      "timestamp": "2025-08-16T22:06:31.947553"
+    }
+  ],
+  "accuracy_issues": [
+    {
+      "test": "Credit[TNP]: R23-1201 | MATHEMATICS-I | R23",
+      "issue": "Expected 3.0, got 4.0"
+    },
+    {
+      "test": "Consistency: R23-1201",
+      "issue": "Expected 3.0, got 4.0"
+    },
+    {
+      "test": "Credit[TNP]: MATH101 | MATHEMATICS-I | R23",
+      "issue": "Expected 3.0, got 4.0"
+    },
+    {
+      "test": "Consistency: MATH101",
+      "issue": "Expected 3.0, got 4.0"
+    },
+    {
+      "test": "Credit[APP]: ENG101 | COMMUNICATIVE ENGLISH | R23",
+      "issue": "Expected 2.0, got 3.0"
+    },
+    {
+      "test": "Credit[TNP]: ENG101 | COMMUNICATIVE ENGLISH | R23",
+      "issue": "Expected 2.0, got 3.0"
+    },
+    {
+      "test": "Credit[TNP]: ENG201 | TECHNICAL WRITING | R23",
+      "issue": "Expected 2.0, got 3.0"
+    },
+    {
+      "test": "Consistency: ENG201",
+      "issue": "Expected 2.0, got 3.0"
+    },
+    {
+      "test": "Credit[APP]: COMM101 | PROFESSIONAL COMMUNICATION | R23",
+      "issue": "Expected 2.0, got 3.0"
+    },
+    {
+      "test": "Credit[TNP]: COMM101 | PROFESSIONAL COMMUNICATION | R23",
+      "issue": "Expected 2.0, got 3.0"
+    },
+    {
+      "test": "Credit[TNP]: R231201 | MATHEMATICS-I | R23",
+      "issue": "Expected 3.0, got 4.0"
+    },
+    {
+      "test": "Consistency: R231201",
+      "issue": "Expected 3.0, got 4.0"
+    },
+    {
+      "test": "Credit[APP]: CS902 | COMPLEX SYSTEMS DESIGN | R23",
+      "issue": "Expected 4.0, got 3.0"
+    },
+    {
+      "test": "Credit[TNP]: CS902 | COMPLEX SYSTEMS DESIGN | R23",
+      "issue": "Expected 4.0, got 3.0"
+    },
+    {
+      "test": "CGPA Precision",
+      "issue": "Exception: 'TNPLogic' object has no attribute 'calculate_cgpa_from_consolidated'"
+    }
+  ],
+  "status": "NEEDS_IMPROVEMENT"
+}

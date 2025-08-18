@@ -28,6 +28,28 @@
             color: white;
             padding: 30px;
             text-align: center;
+            position: relative;
+        }
+        
+        .logout-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-1px);
         }
         
         .header h1 { font-size: 2.2rem; margin-bottom: 10px; }
@@ -283,8 +305,12 @@
     <div class="container">
         <!-- Header -->
         <div class="header">
+            <button class="logout-btn" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
             <h1>🎓 Training & Placement Analysis</h1>
-            <p>Student Performance & Eligibility Dashboard</p>
+            <p>Student Performance & Eligibility Dashboard (Frontend CGPA Calculation)</p>
+            <small style="opacity: 0.8;"> CGPA calculated from subject grades using regulation-specific mappings</small>
         </div>
         
         <!-- Controls -->
@@ -311,7 +337,7 @@
                 
                 <div class="form-group">
                     <label class="form-label">Max Backlogs (<=)</label>
-                    <input type="number" class="form-input" id="maxBacklogs" placeholder="3" min="0" max="20">
+                    <input type="number" class="form-input" id="maxBacklogs" placeholder="0 = zero backlogs only" min="0" max="20">
                 </div>
                 
                 <button class="btn btn-success" onclick="applyFilters()">
@@ -352,11 +378,11 @@
                     <thead>
                         <tr>
                             <th>Student ID</th>
-                            <th>Branch</th>
                             <th>CGPA</th>
                             <th>Backlogs</th>
                             <th>Eligible</th>
                             <th>Regulation</th>
+                            <th>Percentage</th>
                         </tr>
                     </thead>
                     <tbody id="resultsBody">
@@ -367,13 +393,13 @@
                 <!-- Download Section -->
                 <div class="download-section">
                     <button class="btn btn-success" onclick="downloadExcel()">
-                        📊 Download Excel
+                         Download Excel
                     </button>
                     <button class="btn btn-info" onclick="downloadCSV()">
-                        📄 Download CSV
+                         Download CSV
                     </button>
                     <button class="btn btn-primary" onclick="printResults()">
-                        🖨️ Print Results
+                        Print Results
                     </button>
                 </div>
             </div>
@@ -406,7 +432,7 @@
                 return;
             }
             
-            document.getElementById('loading').innerHTML = '<h3>🔄 Fetching students...</h3><p>Please wait...</p>';
+            document.getElementById('loading').innerHTML = '<h3> Fetching students...</h3><p>Please wait...</p>';
             document.getElementById('loading').classList.remove('hidden');
             document.getElementById('tableContainer').classList.add('hidden');
             
@@ -441,54 +467,95 @@
                     
                     showNotification(`Found ${data.count || data.students.length} students! Apply filters to assess eligibility.`, 'success');
                 } else if (data.students && data.students.length === 0) {
-                    document.getElementById('loading').innerHTML = '<h3>❌ No students found</h3><p>Try a different range</p>';
+                    document.getElementById('loading').innerHTML = '<h3> No students found</h3><p>Try a different range</p>';
                     showNotification('No students found in range', 'warning');
                 } else {
                     console.error('Unexpected response format:', data);
-                    document.getElementById('loading').innerHTML = '<h3>❌ No students found</h3><p>Try a different range</p>';
+                    document.getElementById('loading').innerHTML = '<h3> No students found</h3><p>Try a different range</p>';
                     showNotification(data.message || 'No students found in range', 'error');
                 }
             } catch (error) {
                 console.error('Fetch error:', error);
-                document.getElementById('loading').innerHTML = '<h3>❌ Error loading data</h3><p>' + error.message + '</p>';
+                document.getElementById('loading').innerHTML = '<h3>Error loading data</h3><p>' + error.message + '</p>';
                 showNotification('Error: ' + error.message, 'error');
         }
         }
         
-        function applyFilters() {
+        async function applyFilters() {
             if (allStudents.length === 0) {
                 showNotification('Please fetch students first', 'error');
                 return;
             }
             
-            const minCgpa = parseFloat(document.getElementById('minCgpa').value) || 0;
-            const maxBacklogs = parseInt(document.getElementById('maxBacklogs').value) || 999;
+            // Get filter values - handle 0 properly
+            const minCgpaInput = document.getElementById('minCgpa').value.trim();
+            const maxBacklogsInput = document.getElementById('maxBacklogs').value.trim();
+            const startReg = document.getElementById('startReg').value.trim().toUpperCase();
+            const endReg = document.getElementById('endReg').value.trim().toUpperCase();
             
-            // Filter logic: CGPA >= minCgpa AND Backlogs <= maxBacklogs
-            // Only show ELIGIBLE students (those who meet BOTH criteria)
-            filteredStudents = allStudents.filter(student => {
-                const meetsCgpaCriteria = student.cgpa >= minCgpa;
-                const meetsBacklogCriteria = student.backlogs <= maxBacklogs;
+            if (!startReg || !endReg) {
+                showNotification('Please fetch students first', 'error');
+                return;
+            }
+            
+            // Build API URL with filters
+            let apiUrl = `/api/tnp/register-range?start=${startReg}&end=${endReg}`;
+            
+            if (minCgpaInput !== '') {
+                apiUrl += `&min_cgpa=${parseFloat(minCgpaInput)}`;
+            }
+            
+            if (maxBacklogsInput !== '') {
+                apiUrl += `&max_backlogs=${parseInt(maxBacklogsInput)}`;
+            }
+            
+            document.getElementById('loading').innerHTML = '<h3>Applying filters...</h3><p>Please wait...</p>';
+            document.getElementById('loading').classList.remove('hidden');
+            document.getElementById('tableContainer').classList.add('hidden');
+            
+            try {
+                console.log(`Applying filters with API: ${apiUrl}`);
+                const response = await fetch(apiUrl);
                 
-                // Student must pass BOTH criteria to be included (eligible)
-                return meetsCgpaCriteria && meetsBacklogCriteria;
-            });
-            
-            // Mark all filtered students as "Eligible" since they passed BOTH criteria
-            filteredStudents.forEach(student => {
-                student.eligible = true;
-                student.eligibility = 'Eligible';
-            });
-            
-            filtersApplied = true; // Mark that filters have been applied
-            
-            updateStats();
-            displayStudents(filteredStudents);
-            
-            if (filteredStudents.length === 0) {
-                showNotification(`No eligible students found with CGPA >= ${minCgpa} AND Backlogs <= ${maxBacklogs}`, 'warning');
-            } else {
-                showNotification(`${filteredStudents.length} eligible students meet criteria: CGPA >= ${minCgpa} AND Backlogs <= ${maxBacklogs}`, 'success');
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                const data = await response.json();
+                console.log('Filtered API Response:', data);
+                
+                if (data.success && data.students) {
+                    filteredStudents = data.students;
+                    filtersApplied = true;
+                    
+                    // Mark all returned students as eligible (they passed backend filters)
+                    filteredStudents.forEach(student => {
+                        student.eligible = true;
+                        student.eligibility = 'Eligible';
+                    });
+                    
+                    updateStats();
+                    displayStudents(filteredStudents);
+                    
+                    if (filteredStudents.length === 0) {
+                        const filterMsg = [];
+                        if (minCgpaInput !== '') filterMsg.push(`CGPA >= ${minCgpaInput}`);
+                        if (maxBacklogsInput !== '') filterMsg.push(`Backlogs <= ${maxBacklogsInput}`);
+                        showNotification(`No students found meeting criteria: ${filterMsg.join(' AND ')}`, 'warning');
+                    } else {
+                        const filterMsg = [];
+                        if (minCgpaInput !== '') filterMsg.push(`CGPA >= ${minCgpaInput}`);
+                        if (maxBacklogsInput !== '') filterMsg.push(`Backlogs <= ${maxBacklogsInput}`);
+                        showNotification(`${filteredStudents.length} eligible students meet criteria: ${filterMsg.join(' AND ')}`, 'success');
+                    }
+                } else {
+                    document.getElementById('loading').innerHTML = '<h3> No students found</h3><p>Try different filter criteria</p>';
+                    showNotification('No students match the filter criteria', 'warning');
+                }
+            } catch (error) {
+                console.error('Filter error:', error);
+                document.getElementById('loading').innerHTML = '<h3> Error applying filters</h3><p>' + error.message + '</p>';
+                showNotification('Error: ' + error.message, 'error');
             }
         }
         
@@ -516,11 +583,11 @@
                 const row = document.createElement('tr');
                 row.innerHTML = `
                     <td><span class="student-id">${student.student_id}</span></td>
-                    <td>${student.branch_name || student.branch || 'N/A'}</td>
                     <td><span class="cgpa-badge ${getCgpaClass(student.cgpa)}">${student.cgpa}</span></td>
                     <td><span class="backlog-badge ${getBacklogClass(student.backlogs)}">${student.backlogs}</span></td>
                     <td><span class="${getEligibilityClass(student)}">${getEligibilityText(student)}</span></td>
                     <td>${student.regulation || 'N/A'}</td>
+                    <td>${student.percentage ? student.percentage + '%' : 'N/A'}</td>
                 `;
                 tbody.appendChild(row);
             });
@@ -535,7 +602,7 @@
         }
         
         function getEligibilityText(student) {
-            if (student.eligible === null) return '⏳ Not Assessed';
+            if (student.eligible === null) return ' Not Assessed';
             return student.eligible ? '✅ Eligible' : '❌ Not Eligible';
         }
         
@@ -550,6 +617,21 @@
             if (backlogs === 0) return 'backlog-none';
             if (backlogs <= 3) return 'backlog-few';
             return 'backlog-many';
+        }
+        
+        // Logout function
+        function logout() {
+            // Clear any stored session data
+            localStorage.clear();
+            sessionStorage.clear();
+            
+            // Show notification
+            showNotification('Logging out...', 'info');
+            
+            // Redirect to logout route which will clear session and redirect to login
+            setTimeout(() => {
+                window.location.href = '/logout';
+            }, 1000);
         }
         
         // Auto-load data if range is pre-filled
@@ -569,14 +651,14 @@
             }
             
             // Create Excel-compatible data
-            const headers = ['Student ID', 'Branch', 'CGPA', 'Backlogs', 'Eligible', 'Regulation'];
+            const headers = ['Student ID', 'CGPA', 'Backlogs', 'Eligible', 'Regulation', 'Percentage'];
             const data = filteredStudents.map(student => [
                 student.student_id,
-                student.branch_name || student.branch || 'N/A',
                 student.cgpa,
                 student.backlogs,
                 student.eligible ? 'Eligible' : 'Not Eligible',
-                student.regulation || 'N/A'
+                student.regulation || 'N/A',
+                student.percentage ? student.percentage + '%' : 'N/A'
             ]);
             
             // Convert to CSV format (Excel can open CSV)
@@ -604,14 +686,14 @@
                 return;
             }
             
-            const headers = ['Student ID', 'Branch', 'CGPA', 'Backlogs', 'Eligible', 'Regulation'];
+            const headers = ['Student ID', 'CGPA', 'Backlogs', 'Eligible', 'Regulation', 'Percentage'];
             const data = filteredStudents.map(student => [
                 student.student_id,
-                student.branch_name || student.branch || 'N/A',
                 student.cgpa,
                 student.backlogs,
                 student.eligible ? 'Eligible' : 'Not Eligible',
-                student.regulation || 'N/A'
+                student.regulation || 'N/A',
+                student.percentage ? student.percentage + '%' : 'N/A'
             ]);
             
             const csvContent = [headers, ...data]
@@ -665,22 +747,22 @@
                         <thead>
                             <tr>
                                 <th>Student ID</th>
-                                <th>Branch</th>
                                 <th>CGPA</th>
                                 <th>Backlogs</th>
                                 <th>Eligible</th>
                                 <th>Regulation</th>
+                                <th>Percentage</th>
                             </tr>
                         </thead>
                         <tbody>
                             ${filteredStudents.map(student => `
                                 <tr>
                                     <td>${student.student_id}</td>
-                                    <td>${student.branch_name || student.branch || 'N/A'}</td>
                                     <td>${student.cgpa}</td>
                                     <td>${student.backlogs}</td>
                                     <td class="${student.eligible ? 'eligible' : 'not-eligible'}">${student.eligible ? 'Eligible' : 'Not Eligible'}</td>
                                     <td>${student.regulation || 'N/A'}</td>
+                                    <td>${student.percentage ? student.percentage + '%' : 'N/A'}</td>
                                 </tr>
                             `).join('')}
                         </tbody>

@@ -1,0 +1,257 @@
+[
+  {
+    "collection": "student_results",
+    "doc_id": "23B81A1260_Unknown_Semester_1_regular",
+    "field_matched": "student_id",
+    "data": {
+      "subjectGrades": [
+        {
+          "grade": "F",
+          "code": "R2321012",
+          "credits": 0.0,
+          "internals": 17,
+          "subject": "UNIVERSAL HUMAN VALUES-UNDERSTANDING HAR"
+        },
+        {
+          "grade": "COMPLE",
+          "code": "R2321019",
+          "credits": 0.0,
+          "internals": 22,
+          "subject": "ENVIRONMENTAL SCIENCE(NON CREDITS SUBJEC"
+        },
+        {
+          "grade": "F",
+          "code": "R2321051",
+          "credits": 0.0,
+          "internals": 15,
+          "subject": "DISCRETE MATHEMATICS & GRAPH THEORY"
+        },
+        {
+          "grade": "F",
+          "code": "R2321052",
+          "credits": 0.0,
+          "internals": 14,
+          "subject": "DIGITAL LOGIC & COMPUTER ORGANIZATION"
+        },
+        {
+          "grade": "F",
+          "code": "R2321054",
+          "credits": 0.0,
+          "internals": 17,
+          "subject": "OBJECT ORIENTED PROGRAMMING THROUGH JAVA"
+        },
+        {
+          "grade": "A",
+          "code": "R2321056",
+          "credits": 1.5,
+          "internals": 26,
+          "subject": "OBJECT ORIENTED PROGRAMMING THROUGH JAVA"
+        },
+        {
+          "grade": "S",
+          "code": "R2321057",
+          "credits": 2.0,
+          "internals": 29,
+          "subject": "PYTHON PROGRAMMING LAB"
+        },
+        {
+          "grade": "F",
+          "code": "R2321121",
+          "credits": 0.0,
+          "internals": 16,
+          "subject": "ADVANCED DATA STRUCTURES & ALGORITHMS"
+        },
+        {
+          "grade": "A",
+          "code": "R2321122",
+          "credits": 1.5,
+          "internals": 26,
+          "subject": "ADVANCED DATA STRUCTURES LAB"
+        },
+        {
+          "grade": "F",
+          "code": "R2321012",
+          "credits": 0.0,
+          "internals": 17,
+          "subject": "UNIVERSAL HUMAN VALUES-UNDERSTANDING HAR"
+        },
+        {
+          "grade": "COMPLE",
+          "code": "R2321019",
+          "credits": 0.0,
+          "internals": 22,
+          "subject": "ENVIRONMENTAL SCIENCE(NON CREDITS SUBJEC"
+        },
+        {
+          "grade": "F",
+          "code": "R2321051",
+          "credits": 0.0,
+          "internals": 15,
+          "subject": "DISCRETE MATHEMATICS & GRAPH THEORY"
+        },
+        {
+          "grade": "F",
+          "code": "R2321052",
+          "credits": 0.0,
+          "internals": 14,
+          "subject": "DIGITAL LOGIC & COMPUTER ORGANIZATION"
+        },
+        {
+          "grade": "F",
+          "code": "R2321054",
+          "credits": 0.0,
+          "internals": 17,
+          "subject": "OBJECT ORIENTED PROGRAMMING THROUGH JAVA"
+        },
+        {
+          "grade": "A",
+          "code": "R2321056",
+          "credits": 1.5,
+          "internals": 26,
+          "subject": "OBJECT ORIENTED PROGRAMMING THROUGH JAVA"
+        },
+        {
+          "grade": "S",
+          "code": "R2321057",
+          "credits": 2.0,
+          "internals": 29,
+          "subject": "PYTHON PROGRAMMING LAB"
+        },
+        {
+          "grade": "F",
+          "code": "R2321121",
+          "credits": 0.0,
+          "internals": 16,
+          "subject": "ADVANCED DATA STRUCTURES & ALGORITHMS"
+        },
+        {
+          "grade": "A",
+          "code": "R2321122",
+          "credits": 1.5,
+          "internals": 26,
+          "subject": "ADVANCED DATA STRUCTURES LAB"
+        }
+      ],
+      "format": "jntuk",
+      "attempts": 0,
+      "university": "JNTUK",
+      "sgpa": 8.8,
+      "semester": "Semester 1",
+      "uploadId": "jntuk_regular_20250814_081317",
+      "uploadedAt": "2025-08-14 08:14:23.808000+00:00",
+      "successRate": 100.0,
+      "availableExamTypes": [
+        "regular"
+      ],
+      "availableSemesters": [
+        "regular"
+      ],
+      "year": "Unknown",
+      "lastOptimized": "2025-08-14 11:35:15.335000+00:00",
+      "student_id": "23B81A1260",
+      "supplyExamTypes": [],
+      "perfectProcessing": true,
+      "upload_date": "2025-08-14",
+      "examType": "regular",
+      "isSupplyOnly": false
+    }
+  },
+  {
+    "collection": "student_results",
+    "doc_id": "23B81A1260_Unknown_Semester_2_regular",
+    "field_matched": "student_id",
+    "data": {
+      "subjectGrades": [
+        {
+          "subject": "DIFFERENTIAL EQUATIONS&VECTOR CALCULUS",
+          "code": "R231202",
+          "credits": 3.0,
+          "internals": 16,
+          "grade": "E"
+        },
+        {
+          "subject": "DATA STRUCTURES",
+          "code": "R231205",
+          "credits": 0.0,
+          "internals": 18,
+          "grade": "F"
+        },
+        {
+          "subject": "DATA STRUCTURES LAB",
+          "code": "R231205L",
+          "credits": 1.5,
+          "internals": 27,
+          "grade": "A"
+        },
+        {
+          "subject": "COMMUNICATIVE ENGLISH",
+          "code": "R231207",
+          "credits": 2.0,
+          "internals": 17,
+          "grade": "D"
+        },
+        {
+          "subject": "COMMUNICATIVE ENGLISH LAB",
+          "code": "R231207L",
+          "credits": 1.0,
+          "internals": 24,
+          "grade": "A"
+        },
+        {
+          "subject": "CHEMISTRY",
+          "code": "R231209",
+          "credits": 0.0,
+          "internals": 11,
+          "grade": "F"
+        },
+        {
+          "subject": "CHEMISTRY LAB",
+          "code": "R231209L",
+          "credits": 1.0,
+          "internals": 19,
+          "grade": "A"
+        },
+        {
+          "subject": "BASIC CIVIL&MECHANICAL ENGINEERING",
+          "code": "R231211",
+          "credits": 0.0,
+          "internals": 19,
+          "grade": "F"
+        },
+        {
+          "subject": "ENGINEERING WORKSHOP",
+          "code": "R231211L",
+          "credits": 1.5,
+          "internals": 30,
+          "grade": "A"
+        },
+        {
+          "subject": "HEALTH AND WELLNESS,YOGA AND SPORTS",
+          "code": "R231215L",
+          "credits": 0.5,
+          "internals": 0,
+          "grade": "A"
+        }
+      ],
+      "uploadId": "jntuk_regular_20250814_191757",
+      "attempts": 0,
+      "university": "JNTUK",
+      "format": "jntuk",
+      "semester": "Semester 2",
+      "sgpa": 4.95,
+      "uploadedAt": "2025-08-14 13:59:33.066000+00:00",
+      "availableExamTypes": [
+        "regular"
+      ],
+      "availableSemesters": [
+        "regular"
+      ],
+      "year": "Unknown",
+      "student_id": "23B81A1260",
+      "upload_date": "2025-08-14",
+      "supplyExamTypes": [],
+      "examType": "regular",
+      "isSupplyOnly": false
+    }
+  }
+]

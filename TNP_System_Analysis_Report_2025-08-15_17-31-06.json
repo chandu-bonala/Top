@@ -1,0 +1,304 @@
+{
+  "module_imports": {
+    "app_tnp_only": {
+      "status": "SUCCESS",
+      "description": "Main TNP Application",
+      "functions": [
+        "get_subject_credits"
+      ]
+    },
+    "tnp_logic": {
+      "status": "SUCCESS",
+      "description": "TNP Logic Module",
+      "functions": [
+        "TNPLogic"
+      ]
+    }
+  },
+  "core_functions": {
+    "credit_mapping": {
+      "total_tests": 17,
+      "passed_tests": 15,
+      "accuracy_percentage": 88.23529411764706,
+      "detailed_results": [
+        {
+          "code": "R2321051",
+          "expected": 4.0,
+          "actual": 4.0,
+          "passed": true,
+          "category": "Major Theory"
+        },
+        {
+          "code": "R2321052",
+          "expected": 4.0,
+          "actual": 4.0,
+          "passed": true,
+          "category": "Major Theory"
+        },
+        {
+          "code": "R2321121",
+          "expected": 4.0,
+          "actual": 4.0,
+          "passed": true,
+          "category": "Major Theory"
+        },
+        {
+          "code": "R2321054",
+          "expected": 3.0,
+          "actual": 3.0,
+          "passed": true,
+          "category": "Regular Theory"
+        },
+        {
+          "code": "R231202",
+          "expected": 3.0,
+          "actual": 3.0,
+          "passed": true,
+          "category": "Regular Theory"
+        },
+        {
+          "code": "R231209",
+          "expected": 3.0,
+          "actual": 3.0,
+          "passed": true,
+          "category": "Regular Theory"
+        },
+        {
+          "code": "R2321057",
+          "expected": 2.0,
+          "actual": 2.0,
+          "passed": true,
+          "category": "Programming Lab"
+        },
+        {
+          "code": "R2321056",
+          "expected": 2.0,
+          "actual": 2.0,
+          "passed": true,
+          "category": "Programming Lab"
+        },
+        {
+          "code": "R231205L",
+          "expected": 1.5,
+          "actual": 2.0,
+          "passed": false,
+          "category": "General Lab"
+        },
+        {
+          "code": "R231211L",
+          "expected": 1.5,
+          "actual": 1.5,
+          "passed": true,
+          "category": "Workshop"
+        },
+        {
+          "code": "R231207L",
+          "expected": 1.0,
+          "actual": 1.0,
+          "passed": true,
+          "category": "Communication Lab"
+        },
+        {
+          "code": "R231207",
+          "expected": 2.0,
+          "actual": 3.0,
+          "passed": false,
+          "category": "Communication"
+        },
+        {
+          "code": "R2321019",
+          "expected": 0.0,
+          "actual": 0.0,
+          "passed": true,
+          "category": "Non-Credit"
+        },
+        {
+          "code": "R2321012",
+          "expected": 0.0,
+          "actual": 0.0,
+          "passed": true,
+          "category": "Non-Credit"
+        },
+        {
+          "code": "R231215L",
+          "expected": 0.5,
+          "actual": 0.5,
+          "passed": true,
+          "category": "Health/Sports"
+        },
+        {
+          "code": "R2321051",
+          "expected": 4.0,
+          "actual": 4.0,
+          "passed": true,
+          "category": "R20 Theory"
+        },
+        {
+          "code": "R2321051",
+          "expected": 4.0,
+          "actual": 4.0,
+          "passed": true,
+          "category": "R16 Theory"
+        }
+      ]
+    },
+    "tnp_logic": {
+      "grade_mapping": {
+        "passed": 4,
+        "total": 4
+      },
+      "regulation_detection": {
+        "passed": 4,
+        "total": 4
+      },
+      "subject_consolidation": {
+        "passed": 1,
+        "total": 1
+      },
+      "overall_accuracy": 100.0
+    }
+  },
+  "api_endpoints": {
+    "total_routes": 9,
+    "key_endpoints_available": 4,
+    "key_endpoints_total": 4,
+    "coverage_percentage": 100.0,
+    "all_routes": [
+      {
+        "endpoint": "/training-placement",
+        "methods": [
+          "GET"
+        ],
+        "function": "training_placement"
+      },
+      {
+        "endpoint": "/api/tnp/register-range",
+        "methods": [
+          "GET"
+        ],
+        "function": "tnp_register_range"
+      },
+      {
+        "endpoint": "/api/tnp/all-students",
+        "methods": [
+          "GET"
+        ],
+        "function": "tnp_all_students"
+      },
+      {
+        "endpoint": "/api/tnp-statistics",
+        "methods": [
+          "GET"
+        ],
+        "function": "get_tnp_statistics"
+      },
+      {
+        "endpoint": "/api/tnp/statistics-old",
+        "methods": [
+          "GET"
+        ],
+        "function": "tnp_statistics_old"
+      },
+      {
+        "endpoint": "/api/tnp/export",
+        "methods": [
+          "GET"
+        ],
+        "function": "tnp_export"
+      },
+      {
+        "endpoint": "/api/placement/students-analysis",
+        "methods": [
+          "GET"
+        ],
+        "function": "placement_students_analysis"
+      },
+      {
+        "endpoint": "/api/tnp/validate-cgpa",
+        "methods": [
+          "GET"
+        ],
+        "function": "validate_cgpa"
+      },
+      {
+        "endpoint": "/api/tnp/sync-to-firebase",
+        "methods": [
+          "POST"
+        ],
+        "function": "sync_local_to_firebase"
+      }
+    ]
+  },
+  "data_processing": {
+    "cgpa_calculation": {
+      "scenarios_tested": 3,
+      "accurate_scenarios": 3,
+      "accuracy_percentage": 100.0,
+      "scenario_results": [
+        {
+          "name": "Excellent Student (All A/S grades)",
+          "calculated_cgpa": 9.416666666666666,
+          "expected_range": [
+            8.5,
+            10.0
+          ],
+          "total_credits": 12.0,
+          "accurate": true,
+          "status": "ACCURATE"
+        },
+        {
+          "name": "Student with Failed Subjects",
+          "calculated_cgpa": 3.0,
+          "expected_range": [
+            3.0,
+            5.0
+          ],
+          "total_credits": 13.0,
+          "accurate": true,
+          "status": "ACCURATE"
+        },
+        {
+          "name": "Average Performance Student",
+          "calculated_cgpa": 7.782608695652174,
+          "expected_range": [
+            6.5,
+            8.0
+          ],
+          "total_credits": 11.5,
+          "accurate": true,
+          "status": "ACCURATE"
+        }
+      ]
+    }
+  },
+  "accuracy_scores": {},
+  "overall_assessment": {
+    "component_scores": {
+      "module_imports": 100.0,
+      "credit_mapping": 88.23529411764706,
+      "tnp_logic": 100.0,
+      "cgpa_calculation": 100.0,
+      "api_endpoints": 100.0
+    },
+    "weights": {
+      "module_imports": 0.15,
+      "credit_mapping": 0.3,
+      "tnp_logic": 0.25,
+      "cgpa_calculation": 0.25,
+      "api_endpoints": 0.05
+    },
+    "overall_score": 96.47058823529412,
+    "grade": "A+ (Outstanding)",
+    "status": "\ud83c\udf1f EXCEPTIONAL - Production Ready",
+    "recommendations": [
+      "\u2705 System exceeds expectations",
+      "\u2705 Deploy with confidence",
+      "\ud83d\ude80 Consider advanced features"
+    ]
+  },
+  "analysis_summary": {
+    "timestamp": "2025-08-15T17:31:06.510829",
+    "analysis_version": "1.0",
+    "total_tests_run": 20
+  }
+}
