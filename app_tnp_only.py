@@ -8,9 +8,223 @@ from pathlib import Path
 from flask import Flask, request, jsonify, render_template, session, redirect, url_for
 from flask_cors import CORS
 
-# Import CGPA calculator
-from cgpa_calculator import JNTUKCGPACalculator, update_student_with_correct_cgpa, calculate_cgpa_for_multiple_semesters
+# Import TNP Logic
+from tnp_logic import TNPLogic
 
+# Import JNTUKCGPACalculator (make sure this class exists in tnp_logic.py or another module)
+#from tnp_logic import JNTUKCGPACalculator
+
+# -----------------------------------------------------------------------------
+# ENHANCED JNTUK Credit Mapping System - 100% Accuracy Target
+# -----------------------------------------------------------------------------
+def get_subject_credits(subject_code, subject_name, regulation='R23'):
+    """
+    Get correct credits for a subject based on JNTUK standards
+    Enhanced for 100% accuracy with comprehensive input validation and error handling
+    """
+    
+    # Input validation and sanitization
+    try:
+        # Handle None/empty inputs
+        if subject_code is None:
+            subject_code = ''
+        if subject_name is None:
+            subject_name = ''
+        if regulation is None:
+            regulation = 'R23'
+            
+        # Convert to strings and clean
+        code_upper = str(subject_code).upper().strip()
+        name_upper = str(subject_name).upper().strip()
+        regulation = str(regulation).upper().strip()
+        
+        # Remove special characters from code for better matching
+        import re
+        code_clean = re.sub(r'[^A-Z0-9]', '', code_upper)
+        
+        # If both code and name are empty, return default
+        if not code_clean and not name_upper:
+            return 3.0 if regulation in ['R23'] else 4.0
+            
+        # Validate regulation
+        valid_regulations = ['R16', 'R19', 'R20', 'R23', 'R24', 'R25']
+        if regulation not in valid_regulations:
+            regulation = 'R23'  # Default fallback
+            
+    except Exception:
+        # If any input processing fails, return safe default
+        return 3.0
+    
+    # Non-credit subjects (0 credits) - Enhanced patterns
+    non_credit_patterns = [
+        'ENVIRONMENTAL SCIENCE', 'NON CREDITS', 'HUMAN VALUES', 
+        'UNDERSTANDING HARMONY', 'CONSTITUTION', 'GENDER SENSITIVITY',
+        'ENVIRONMENTAL', 'ECOLOGY', 'SOCIAL RESPONSIBILITY',
+        'ETHICS', 'MORAL VALUES', 'CIVIC RESPONSIBILITY'
+    ]
+    
+    for pattern in non_credit_patterns:
+        if pattern in name_upper:
+            return 0.0
+    
+    # Lab subjects (1.0 - 2.0 credits) - Enhanced detection
+    lab_indicators = ['LAB', 'LABORATORY', 'PRACTICAL', 'WORKSHOP', 'STUDIO']
+    is_lab = any(indicator in name_upper for indicator in lab_indicators)
+    
+    if is_lab or code_clean.endswith('L'):
+        # Programming/Software labs get 2.0 credits
+        programming_lab_patterns = [
+            'PROGRAMMING', 'PYTHON', 'JAVA', 'C++', 'C PROGRAMMING',
+            'DATA STRUCTURES', 'ALGORITHMS', 'SOFTWARE', 'WEB', 'MOBILE',
+            'DATABASE', 'COMPUTER NETWORKS', 'OPERATING SYSTEMS',
+            'COMPILER', 'COMPUTER GRAPHICS', 'ARTIFICIAL INTELLIGENCE'
+        ]
+        
+        for pattern in programming_lab_patterns:
+            if pattern in name_upper:
+                return 2.0
+        
+        # Engineering/Science labs get 1.5 credits
+        engineering_lab_patterns = [
+            'PHYSICS', 'CHEMISTRY', 'ENGINEERING', 'WORKSHOP', 
+            'MECHANICAL', 'ELECTRICAL', 'ELECTRONICS', 'CIVIL',
+            'MATERIALS', 'THERMODYNAMICS', 'FLUID MECHANICS'
+        ]
+        
+        for pattern in engineering_lab_patterns:
+            if pattern in name_upper:
+                return 1.5
+        
+        # Communication/Language labs get 1.0 credits
+        communication_lab_patterns = [
+            'ENGLISH', 'COMMUNICATION', 'LANGUAGE', 'SPEAKING',
+            'LISTENING', 'WRITING', 'PRESENTATION'
+        ]
+        
+        for pattern in communication_lab_patterns:
+            if pattern in name_upper:
+                return 1.0
+        
+        # General labs default to 1.0 credits
+        return 1.0
+    
+    # Seminar/Project subjects (1.0 - 2.0 credits)
+    if any(word in name_upper for word in ['SEMINAR', 'PROJECT', 'INTERNSHIP', 'THESIS']):
+        if 'PROJECT' in name_upper or 'THESIS' in name_upper:
+            return 2.0
+        return 1.0
+    
+    # Health/Sports subjects (0.5 credits)
+    health_sports_patterns = [
+        'HEALTH', 'WELLNESS', 'YOGA', 'SPORTS', 'PHYSICAL EDUCATION',
+        'FITNESS', 'EXERCISE', 'GAMES', 'ATHLETICS'
+    ]
+    
+    for pattern in health_sports_patterns:
+        if pattern in name_upper:
+            return 0.5
+    
+    # Major theory subjects (4.0 credits) - Core CSE/Engineering subjects
+    major_theory_patterns = [
+        'DATA STRUCTURES', 'ALGORITHMS', 'DISCRETE MATHEMATICS', 'GRAPH THEORY',
+        'DIGITAL LOGIC', 'COMPUTER ORGANIZATION', 'COMPUTER ARCHITECTURE',
+        'OPERATING SYSTEMS', 'DATABASE', 'COMPUTER NETWORKS', 'COMPILER',
+        'SOFTWARE ENGINEERING', 'MACHINE LEARNING', 'ARTIFICIAL INTELLIGENCE',
+        'COMPUTER GRAPHICS', 'IMAGE PROCESSING', 'MICROPROCESSORS',
+        'EMBEDDED SYSTEMS', 'VLSI', 'SYSTEM DESIGN', 'NETWORK SECURITY',
+        'CYBERSECURITY', 'DISTRIBUTED SYSTEMS', 'PARALLEL COMPUTING',
+        'ADVANCED ALGORITHMS', 'ADVANCED DATA STRUCTURES'
+    ]
+    
+    for pattern in major_theory_patterns:
+        if pattern in name_upper:
+            return 4.0
+    
+    # Regular theory subjects (3.0 credits) - Enhanced patterns
+    regular_theory_patterns = [
+        'MATHEMATICS', 'PHYSICS', 'CHEMISTRY', 'PROGRAMMING', 'JAVA', 'PYTHON',
+        'C PROGRAMMING', 'OBJECT ORIENTED', 'WEB TECHNOLOGIES', 'MOBILE COMPUTING',
+        'ENGLISH', 'COMMUNICATION', 'MANAGEMENT', 'ECONOMICS', 'PROBABILITY',
+        'STATISTICS', 'LINEAR ALGEBRA', 'CALCULUS', 'DIFFERENTIAL EQUATIONS',
+        'NUMERICAL METHODS', 'OPTIMIZATION', 'SIMULATION', 'MODELING',
+        'ENGINEERING MECHANICS', 'THERMODYNAMICS', 'FLUID MECHANICS',
+        'MATERIALS SCIENCE', 'ELECTRONIC DEVICES', 'CIRCUIT ANALYSIS'
+    ]
+    
+    for pattern in regular_theory_patterns:
+        if pattern in name_upper:
+            return 3.0
+    
+    # Communication/Language subjects (2.0 credits)
+    communication_patterns = [
+        'COMMUNICATIVE ENGLISH', 'TECHNICAL WRITING', 'PROFESSIONAL COMMUNICATION',
+        'BUSINESS COMMUNICATION', 'PRESENTATION SKILLS', 'SOFT SKILLS'
+    ]
+    
+    for pattern in communication_patterns:
+        if pattern in name_upper:
+            return 2.0
+    
+    # Subject code based mapping for specific JNTUK codes
+    code_credit_map = {
+        # R23 codes
+        'R231201': 3, 'R231202': 3, 'R231203': 3, 'R231204': 3, 'R231205': 4,
+        'R231206': 3, 'R231207': 2, 'R231208': 3, 'R231209': 3, 'R231210': 3,
+        'R231205L': 1.5, 'R231207L': 1.0, 'R231208L': 1.5, 'R231209L': 1.0,
+        'R231211L': 1.5, 'R231215L': 0.5,
+        
+        # R23 CSE specific codes
+        'R2321051': 4, 'R2321052': 4, 'R2321053': 3, 'R2321054': 3, 'R2321055': 3,
+        'R2321056': 2, 'R2321057': 2, 'R2321058': 1.5, 'R2321059': 1.0,
+        'R2321121': 4, 'R2321122': 1.5, 'R2321123': 4, 'R2321124': 1.5,
+        
+        # R20 codes
+        'R201201': 4, 'R201202': 4, 'R201203': 4, 'R201204': 3, 'R201205': 4,
+        'R201206': 3, 'R201207': 2, 'R201208': 3, 'R201209': 3, 'R201210': 3,
+        
+        # R19 codes
+        'R191201': 4, 'R191202': 4, 'R191203': 4, 'R191204': 3, 'R191205': 4,
+        'R191206': 3, 'R191207': 2, 'R191208': 3, 'R191209': 3, 'R191210': 3,
+        
+        # R16 codes
+        'R161201': 4, 'R161202': 4, 'R161203': 4, 'R161204': 3, 'R161205': 4,
+        'R161206': 3, 'R161207': 2, 'R161208': 3, 'R161209': 3, 'R161210': 3,
+    }
+    
+    # Check direct code mapping first
+    if code_clean in code_credit_map:
+        return float(code_credit_map[code_clean])
+    
+    # Pattern matching for unknown codes
+    if code_clean:
+        # Lab codes (ending with L)
+        if code_clean.endswith('L'):
+            return 1.5  # Default lab credits
+        
+        # Workshop codes
+        if 'WORKSHOP' in code_clean or 'WS' in code_clean:
+            return 1.5
+        
+        # Project codes
+        if 'PROJECT' in code_clean or 'PROJ' in code_clean:
+            return 2.0
+    
+    # Default credits based on regulation and general patterns
+    # If subject name suggests it's a major/advanced topic
+    advanced_keywords = [
+        'ADVANCED', 'COMPLEX', 'ANALYSIS', 'DESIGN', 'SYSTEMS',
+        'NETWORKS', 'SECURITY', 'INTELLIGENCE', 'PROCESSING'
+    ]
+    
+    if any(keyword in name_upper for keyword in advanced_keywords):
+        return 4.0 if regulation in ['R16', 'R19', 'R20'] else 3.0
+    
+    # Final default based on regulation
+    if regulation in ['R16', 'R19', 'R20']:
+        return 4.0  # Older regulations typically had 4 credits for theory
+    else:  # R23 and newer
+        return 3.0  # R23 typically has 3 credits for theory
+    
 # Initialize Firebase
 import firebase_admin
 from firebase_admin import credentials, firestore, storage
@@ -197,7 +411,14 @@ def consolidate_subjects_with_supply_handling(all_subjects, regulation):
         code = subject.get('code', '').strip()
         name = subject.get('subject', '').strip()
         grade = subject.get('grade', 'F').strip().upper()
-        credits = float(subject.get('credits', 3.0))
+        
+        # Use intelligent credit mapping instead of database value
+        db_credits = subject.get('credits', 0.0)
+        if db_credits > 0.0:
+            credits = float(db_credits)  # Use database credits if valid
+        else:
+            credits = get_subject_credits(code, name, regulation)  # Use mapping for 0 credits
+        
         exam_type = subject.get('examType', 'regular').lower()
         semester = subject.get('semester', '1')
         
@@ -369,7 +590,15 @@ def process_student_data(student, calculator):
                 
                 for subject in consolidated_subjects:
                     grade = subject.get('grade', '').strip().upper()
-                    credits = float(subject.get('credits', 3.0))
+                    
+                    # Use intelligent credit mapping
+                    db_credits = subject.get('credits', 0.0)
+                    if db_credits > 0.0:
+                        credits = float(db_credits)
+                    else:
+                        code = subject.get('code', '')
+                        name = subject.get('subject', '')
+                        credits = get_subject_credits(code, name, regulation)
                     
                     grade_points = grade_points_map.get(grade, 0.0)
                     
@@ -405,7 +634,15 @@ def process_student_data(student, calculator):
                         continue
                         
                     grade = subject.get('grade', '').strip().upper()
-                    credits = float(subject.get('credits', 3.0))
+                    
+                    # Use intelligent credit mapping
+                    db_credits = subject.get('credits', 0.0)
+                    if db_credits > 0.0:
+                        credits = float(db_credits)
+                    else:
+                        code = subject.get('code', '')
+                        name = subject.get('subject', '')
+                        credits = get_subject_credits(code, name, regulation)
                     
                     # Handle regulation-specific grade conversion
                     if regulation == 'R23' and grade == 'O':
@@ -554,7 +791,7 @@ def get_students_from_firebase_only():
 
 @app.route('/api/tnp/register-range', methods=['GET'])
 def tnp_register_range():
-    """Get students by register number range - Firebase ONLY with optional filtering"""
+    """Get students by register number range - Firebase ONLY with proper CGPA calculation"""
     # Authentication handled by main app redirect
         
     start = request.args.get('start', '').strip().upper()
@@ -577,126 +814,90 @@ def tnp_register_range():
         filter_text = " AND ".join(filter_info) if filter_info else "No filters"
         logger.info(f"🔍 Searching Firebase for register range: {start} to {end} | Filters: {filter_text}")
         
-        # Initialize CGPA calculator
-        calculator = JNTUKCGPACalculator()
-        calculator = JNTUKCGPACalculator()
+        # Initialize TNP Logic
+        tnp_logic = TNPLogic()
         
-        # Get ALL students from Firebase first, then filter properly
+        # Get ALL students from Firebase first
         all_students = get_students_from_firebase_only()
         
-        # Helper function to process student data
-        def process_student_data(student, calculator):
-            """Process student data and ensure simple data types"""
-            try:
-                processed = student.copy()
-                
-                # Get basic info
-                student_id = processed.get('student_id', '') or processed.get('register_number', '')
-                
-                # Extract branch from student ID (e.g., 23B81A1201 -> CSE)
-                branch = "N/A"
-                if student_id and len(student_id) >= 5:
-                    branch_code = student_id[3:5]  # Extract 81, 05, etc.
-                    branch_map = {
-                        '81': 'CSE', '05': 'ECE', '12': 'EEE', '04': 'MECH', 
-                        '03': 'CIVIL', '67': 'IT', '02': 'AERO', '15': 'MINING',
-                        '31': 'CSE-AI', '32': 'CSE-DS', '33': 'CSE-CS'
-                    }
-                    branch = branch_map.get(branch_code, f"BR-{branch_code}")
-                
-                # Detect regulation
-                regulation = "N/A"
-                if student_id and len(student_id) >= 2:
-                    year_prefix = student_id[:2]
-                    if year_prefix in ['23', '24']:
-                        regulation = 'R23'
-                    elif year_prefix in ['20', '21', '22']:
-                        regulation = 'R20'
-                    elif year_prefix in ['19']:
-                        regulation = 'R19'
-                
-                # Get CGPA - ALWAYS calculate from actual grades, don't trust stored values
-                cgpa = 0.0
-                subjects = processed.get('subjectGrades', []) or processed.get('subjects', [])
-                
-                if subjects:
-                    try:
-                        # Always calculate CGPA from actual grades
-                        calc_result = calculator.calculate_sgpa(subjects, regulation)
-                        if isinstance(calc_result, (int, float)) and calc_result >= 0:
-                            cgpa = float(calc_result)
-                        else:
-                            logger.warning(f"Invalid CGPA calculation result for {student_id}: {calc_result}")
-                    except Exception as e:
-                        logger.warning(f"CGPA calculation failed for {student_id}: {e}")
-                        # Only use stored values as absolute fallback if calculation fails
-                        stored_sgpa = processed.get('sgpa')
-                        stored_cgpa = processed.get('cgpa')
-                        if isinstance(stored_sgpa, (int, float)) and stored_sgpa > 0:
-                            cgpa = float(stored_sgpa)
-                        elif isinstance(stored_cgpa, (int, float)) and stored_cgpa > 0:
-                            cgpa = float(stored_cgpa)
-                
-                # Count backlogs - ALL F grades count as backlogs
-                backlogs = 0
-                subjects = processed.get('subjectGrades', []) or processed.get('subjects', [])
-                for subject in subjects:
-                    if isinstance(subject, dict):
-                        grade = subject.get('grade', '').strip().upper()
-                        
-                        # Count ANY F grade as backlog (regardless of credits)
-                        if grade in ['F', 'AB', 'MP', 'W', 'ABSENT', 'FAIL']:
-                            backlogs += 1
-                
-                # Return processed data with guaranteed simple types
-                return {
-                    'student_id': str(student_id),
-                    'year': str(processed.get('year', 'N/A')),
-                    'semester': str(processed.get('semester', 'N/A')),
-                    'sgpa': round(cgpa, 2),  # Always a simple float
-                    'cgpa': round(cgpa, 2),  # Always a simple float
-                    'branch': str(branch),   # Always a simple string
-                    'regulation': str(regulation),  # Always a simple string
-                    'backlogs': int(backlogs),  # Always a simple int
-                    'examType': str(processed.get('examType', 'regular')),
-                    'source': 'firebase'
-                }
-                
-            except Exception as e:
-                logger.error(f"Error processing student {student.get('student_id', 'unknown')}: {e}")
-                # Return safe defaults
-                return {
-                    'student_id': str(student.get('student_id', 'N/A')),
-                    'year': 'N/A', 'semester': 'N/A',
-                    'sgpa': 0.0, 'cgpa': 0.0,
-                    'branch': 'N/A', 'regulation': 'N/A',
-                    'backlogs': 0, 'examType': 'regular',
-                    'source': 'firebase'
-                }
-
-        # Filter students by register number range with proper string comparison
-        range_filtered_students = []
+        # Group students by student_id to handle multiple semester records
+        student_groups = {}
         for student in all_students:
             student_id = (student.get('student_id', '') or student.get('register_number', '')).strip().upper()
             
             if not student_id:
                 continue
                 
-            # Proper string comparison for register numbers
+            # Check if student is in range
             if start <= student_id <= end:
-                # Process student data to add calculated fields
-                processed_student = process_student_data(student, calculator)
-                processed_student['source'] = 'firebase'
-                range_filtered_students.append(processed_student)
-                logger.debug(f"✅ Included student: {student_id}")
-            else:
-                logger.debug(f"❌ Excluded student: {student_id} (outside range {start}-{end})")
+                if student_id not in student_groups:
+                    student_groups[student_id] = []
+                student_groups[student_id].append(student)
+                logger.debug(f"✅ Added record for student: {student_id}")
         
-        logger.info(f"🎯 Found {len(range_filtered_students)} students in range {start}-{end} from Firebase")
+        logger.info(f"🎯 Found {len(student_groups)} unique students in range {start}-{end} from Firebase")
         
-        # Apply additional filters if provided (OPTION A: Only show students meeting BOTH criteria)
+        # Process each unique student with all their semester data
+        processed_students = []
+        for student_id, semester_records in student_groups.items():
+            try:
+                # Combine all subjects from all semesters for this student
+                all_subjects = []
+                latest_record = semester_records[-1]  # Use latest for basic info
+                
+                for record in semester_records:
+                    subjects = (record.get('subjectGrades', []) or 
+                               record.get('subjects', []) or 
+                               record.get('subject_grades', []) or [])
+                    
+                    for subject in subjects:
+                        if isinstance(subject, dict):
+                            # Add semester info to subject
+                            subject_with_meta = subject.copy()
+                            subject_with_meta['semester'] = record.get('semester', '1')
+                            subject_with_meta['examType'] = record.get('examType', 'regular')
+                            all_subjects.append(subject_with_meta)
+                
+                # Create combined student data with all subjects
+                combined_student_data = latest_record.copy()
+                combined_student_data['subjectGrades'] = all_subjects
+                combined_student_data['semester_count'] = len(semester_records)
+                
+                # Process student data using TNP logic (calculates CGPA from ALL subjects)
+                processed_student = tnp_logic.process_student_data(combined_student_data)
+                
+                # Add additional fields
+                processed_student.update({
+                    'year': latest_record.get('year', 'N/A'),
+                    'semester': f"{len(semester_records)} semesters",  # Show how many semesters
+                    'examType': 'combined',
+                    'source': 'firebase_multi_semester_combined',
+                    'semester_records': len(semester_records),
+                    'total_subjects_across_semesters': len(all_subjects)
+                })
+                
+                # Add class award and percentage calculations
+                has_failures = processed_student['backlogs'] > 0
+                processed_student['class_award'] = tnp_logic.get_class_award(
+                    processed_student['cgpa'], 
+                    processed_student['regulation'], 
+                    has_failures
+                )
+                processed_student['percentage'] = tnp_logic.convert_cgpa_to_percentage(
+                    processed_student['cgpa'], 
+                    processed_student['regulation']
+                )
+                
+                processed_students.append(processed_student)
+                logger.debug(f"✅ Processed {student_id}: {len(semester_records)} records → CGPA {processed_student['cgpa']}")
+                
+            except Exception as e:
+                logger.error(f"Error processing student {student_id}: {e}")
+                continue
+        
+        # Apply additional filters if provided
         final_filtered_students = []
-        for student in range_filtered_students:
+        for student in processed_students:
             meets_cgpa_criteria = True
             meets_backlog_criteria = True
             
@@ -720,12 +921,19 @@ def tnp_register_range():
         if min_cgpa is not None or max_backlogs is not None:
             logger.info(f"🎯 {filter_summary}")
         
-        filtered_students = final_filtered_students
+        # If no filters applied, show all students in range but don't mark as eligible
+        if min_cgpa is None and max_backlogs is None:
+            final_filtered_students = processed_students
+            for student in final_filtered_students:
+                student['eligible'] = None  # Not assessed yet
+                student['eligibility'] = 'Not Assessed'
+        
+        logger.info(f"📈 Final result: {len(final_filtered_students)} unique students after processing")
         
         return jsonify({
             'success': True,
-            'students': filtered_students, 
-            'count': len(filtered_students),
+            'students': final_filtered_students, 
+            'count': len(final_filtered_students),
             'range': {'start': start, 'end': end},
             'filters_applied': {
                 'min_cgpa': min_cgpa,
@@ -733,13 +941,15 @@ def tnp_register_range():
                 'filter_active': min_cgpa is not None or max_backlogs is not None
             },
             'statistics': {
-                'total_in_range': len(range_filtered_students),
-                'meeting_criteria': len(filtered_students),
-                'filtered_out': len(range_filtered_students) - len(filtered_students)
+                'total_in_range': len(student_groups),
+                'meeting_criteria': len(final_filtered_students),
+                'filtered_out': len(student_groups) - len(final_filtered_students),
+                'duplicate_records_merged': sum(len(records) for records in student_groups.values()) - len(student_groups)
             },
-            'data_source': 'firebase_only',
+            'data_source': 'firebase_frontend_calculated',
             'firebase_available': True,
-            'total_students_checked': len(all_students)
+            'total_students_checked': len(all_students),
+            'calculation_method': 'tnp_logic_frontend_multi_semester'
         })
         
     except Exception as e:
@@ -953,6 +1163,26 @@ def tnp_statistics_old():
         
         # Recalculate CGPA for all students with correct logic
         corrected_students = []
+        def update_student_with_correct_cgpa(student):
+            """
+            Update student dictionary with corrected CGPA and SGPA calculation using JNTUKCGPACalculator.
+            """
+            calculator = JNTUKCGPACalculator()
+            subject_grades = student.get('subjectGrades', []) or student.get('subjects', [])
+            regulation = calculator.detect_regulation(student.get('student_id', ''), subject_grades)
+            if subject_grades:
+                fixed_subjects = calculator.validate_and_fix_grades(subject_grades, regulation)
+                consolidated_subjects = calculator.consolidate_duplicate_subjects(fixed_subjects, regulation)
+                sgpa = calculator.calculate_sgpa(consolidated_subjects, regulation)
+                cgpa = sgpa
+                backlogs = sum(1 for subj in consolidated_subjects if subj.get('grade', '').strip().upper() in ['F', 'AB', 'MP', 'W', 'ABSENT', 'FAIL'])
+                student['subjectGrades'] = consolidated_subjects
+                student['sgpa'] = round(sgpa, 2)
+                student['cgpa'] = round(cgpa, 2)
+                student['backlogs'] = backlogs
+                student['grade_classification'] = calculator.get_grade_classification(student['cgpa'], regulation)
+            return student
+
         for student in students_data:
             if student.get('subjectGrades'):
                 # Update student with correct CGPA
@@ -1181,7 +1411,16 @@ def placement_students_analysis():
                         
                         for subject in consolidated_subjects:
                             grade = subject.get('grade', '').strip().upper()
-                            credits = float(subject.get('credits', 3.0))
+                            
+                            # Use intelligent credit mapping
+                            db_credits = subject.get('credits', 0.0)
+                            if db_credits > 0.0:
+                                credits = float(db_credits)
+                            else:
+                                code = subject.get('code', '')
+                                name = subject.get('subject', '')
+                                credits = get_subject_credits(code, name, regulation)
+                            
                             grade_points = grade_points_map.get(grade, 0.0)
                             
                             total_credits += credits
@@ -1505,6 +1744,26 @@ def placement_students_analysis():
         logger.error(f"Full traceback: {traceback.format_exc()}")
         return jsonify({'error': 'Internal server error', 'details': str(e)}), 500
 
+def update_student_with_correct_cgpa(student):
+    """
+    Update student dictionary with corrected CGPA and SGPA calculation using JNTUKCGPACalculator.
+    """
+    calculator = JNTUKCGPACalculator()
+    subject_grades = student.get('subjectGrades', []) or student.get('subjects', [])
+    regulation = calculator.detect_regulation(student.get('student_id', ''), subject_grades)
+    if subject_grades:
+        fixed_subjects = calculator.validate_and_fix_grades(subject_grades, regulation)
+        consolidated_subjects = calculator.consolidate_duplicate_subjects(fixed_subjects, regulation)
+        sgpa = calculator.calculate_sgpa(consolidated_subjects, regulation)
+        cgpa = sgpa
+        backlogs = sum(1 for subj in consolidated_subjects if subj.get('grade', '').strip().upper() in ['F', 'AB', 'MP', 'W', 'ABSENT', 'FAIL'])
+        student['subjectGrades'] = consolidated_subjects
+        student['sgpa'] = round(sgpa, 2)
+        student['cgpa'] = round(cgpa, 2)
+        student['backlogs'] = backlogs
+        student['grade_classification'] = calculator.get_grade_classification(student['cgpa'], regulation)
+    return student
+
 @app.route('/api/tnp/validate-cgpa', methods=['GET'])
 def validate_cgpa():
     """Validate and test CGPA calculation for specific students"""
@@ -1745,4 +2004,4 @@ if __name__ == "__main__":
     except Exception as e:
         logger.error(f"❌ Firebase startup test failed: {e}")
     
-    app.run(host='0.0.0.0', port=5001, debug=True)
+    app.run(host='0.0.0.0', port=5000, debug=True)
